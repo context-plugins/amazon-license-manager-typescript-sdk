@@ -1,0 +1,25 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+import { grantSchema, type Grant } from "./grant.js";
+
+export type ListReceivedGrantsResponse = {
+  /** Received grant details. */
+  grants?: Grant[];
+  /** Token for the next set of results. */
+  nextToken?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const listReceivedGrantsResponseSchema: Schema<ListReceivedGrantsResponse> =
+  s.object<ListReceivedGrantsResponse>(
+    {
+      grants: s.optional(s.array(s.lazy(() => grantSchema))),
+      nextToken: s.optional(s.string()),
+      _keysMap: {
+        grants: "Grants",
+        nextToken: "NextToken",
+      },
+    },
+    { additionalProperties: s.json() },
+  );
